@@ -1,5 +1,14 @@
 # @getcollabase/app-cli
 
+## 0.1.2
+
+### Patch Changes
+
+- 2b37cb8: Make `collabase dev` work from any folder and on a second start: `--dir` is resolved to an absolute path, a busy port that belongs to the containers of this folder is accepted, and the compose project is named after the folder. New: `collabase stop`, `--help` and `--version`. A dev instance needs no licence file. The UI bundle is built as an `iife` script, and a page without an icon gets the valid default `Box`.
+- f097241: Start the dev instance with the app platform switched on, and write the licence list of a package with the key `license` that the instance reads. Before this, `collabase dev` started an instance whose upload route answered 404, and every package it built was refused with `LICENCES_INVALID`.
+- Updated dependencies [2b37cb8]
+    - @getcollabase/app-contract@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

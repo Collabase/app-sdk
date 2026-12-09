@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { Finding } from "./finding";
 
 export const DEFAULT_PLATFORM_RANGE = "^1.0.0";
-export const DEFAULT_PAGE_ICON = "app";
+export const DEFAULT_PAGE_ICON = "Box";
 
 const pageMetaSchema = z.strictObject({
     title: z.string().optional(),

@@ -95,6 +95,8 @@ export async function buildApp(options: {
                       entryPoints: [UI_ENTRY],
                       outfile: UI_OUTPUT,
                       platform: "browser",
+                      // The window starts this file as a classic worker script, which cannot hold import or export.
+                      format: "iife",
                       jsx: "automatic",
                   }),
               ]

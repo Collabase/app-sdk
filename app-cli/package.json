@@ -1,6 +1,6 @@
 {
     "name": "@getcollabase/app-cli",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "The collabase command line: a local dev instance, a watch build and the upload of a dev package.",
     "license": "Apache-2.0",
     "repository": {
@@ -29,7 +29,7 @@
         "prepack": "npm run build"
     },
     "dependencies": {
-        "@getcollabase/app-contract": "0.1.1",
+        "@getcollabase/app-contract": "0.1.2",
         "esbuild": "0.28.2",
         "fflate": "^0.8.4",
         "zod": "^4.6.7"

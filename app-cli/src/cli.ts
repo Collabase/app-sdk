@@ -46,8 +46,45 @@ async function appIdOf(dir: string): Promise<string | null> {
     return project.ok ? project.manifest.id : null;
 }
 
+const USAGE_TEXT = `collabase <command> [options]
+
+Commands:
+  dev [--port 3000] [--dir .]            Start the local instance, build on every change and upload
+  stop [--dir .] [--volumes]             Stop the local instance (--volumes also deletes its data)
+  build [--dir .]                        Build the app once
+  package [--dir .] [--sign-key file]    Build and write the package zip into dist/
+  status [--app id] [--url u] [--dir .]  Show the state of the installed app
+  logs [--app id] [--limit 50] [--kind k] [--dir .]  Show the failures of the app
+  keys generate [--out file]             Create a signing key for packages
+
+  --help, -h      Show this text
+  --version, -v   Show the version
+`;
+
 const command = parseCommand(process.argv.slice(2));
-if (command.command === "error") fail(EXIT_CODES.USAGE, messageFor("USAGE", command.message));
+if (command.command === "help") {
+    process.stdout.write(USAGE_TEXT);
+    process.exit(EXIT_CODES.OK);
+}
+if (command.command === "version") {
+    const manifest: unknown = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+    const version =
+        typeof manifest === "object" && manifest !== null && "version" in manifest ? manifest.version : "unknown";
+    process.stdout.write(`${String(version)}\n`);
+    process.exit(EXIT_CODES.OK);
+}
+if (command.command === "stop") {
+    const composePath = join(command.dir, ".collabase", "docker-compose.yml");
+    if ((await readText(composePath)) === null)
+        fail(EXIT_CODES.USAGE, "No dev instance found: run collabase dev first.");
+    const down = await run("docker", ["compose", "-f", composePath, "down", ...(command.volumes ? ["--volumes"] : [])]);
+    if (down.code !== 0) fail(EXIT_CODES.FAILURE, "docker compose could not stop the instance");
+    process.stdout.write(
+        command.volumes ? "Stopped; the data of the instance is deleted.\n" : "Stopped; the data is kept.\n",
+    );
+    process.exit(EXIT_CODES.OK);
+}
+if (command.command === "error") fail(EXIT_CODES.USAGE, `${messageFor("USAGE", command.message)}\n\n${USAGE_TEXT}`);
 
 if (command.command === "dev") {
     const deps: DevDeps = {

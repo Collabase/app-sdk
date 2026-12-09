@@ -4,7 +4,7 @@ import { parseManifest, PLATFORM_VERSION, satisfiesPlatformRange } from "@getcol
 
 import { loadAiMock } from "./ai-mock";
 import { buildApp, type BuildResult } from "./build";
-import { renderCompose } from "./compose";
+import { composeProjectName, renderCompose } from "./compose";
 import { buildEnvFile } from "./dev-env";
 import { checkDocker, type Runner } from "./docker";
 import { EXIT_CODES, type FailureName } from "./exit-codes";
@@ -56,17 +56,28 @@ async function readPlatformRange(dir: string, deps: DevDeps): Promise<string | n
     return parsed.ok ? parsed.manifest.platform : null;
 }
 
+/** A busy port is no problem when the containers of this folder's own dev instance hold it. */
+async function ownStackRuns(composePath: string, deps: DevDeps): Promise<boolean> {
+    if ((await deps.readText(composePath)) === null) return false;
+    const running = await deps.run("docker", ["compose", "-f", composePath, "ps", "--status", "running", "-q"]);
+    return running.code === 0 && running.stdout.trim().length > 0;
+}
+
 /**
  * Starts the dev instance and keeps the app installed in it: every successful build is packed and
- * uploaded. The checks run in the order a developer fixes them: license, Docker, port, version, key.
+ * uploaded. The checks run in the order a developer fixes them: Docker, port, version, key.
  */
 export async function runDev(options: { dir: string; port: number }, deps: DevDeps): Promise<DevResult> {
     const { dir, port } = options;
-    const licenseKey = (await deps.readText(join(dir, STATE_DIR, "license")))?.trim();
-    if (!licenseKey) return failure("USAGE", "The dev license is missing. Put it in .collabase/license.");
+    // A dev instance runs without a key; a file in .collabase/license is still passed on for a self-hosted licence test.
+    const licenseKey = (await deps.readText(join(dir, STATE_DIR, "license")))?.trim() ?? "";
     const docker = await checkDocker(deps.run);
     if (!docker.ok) return failure("DOCKER_MISSING", docker.missing);
-    if (!(await deps.portFree(port))) return failure("PORT_BUSY", String(port));
+    const envPath = join(dir, STATE_DIR, "dev.env");
+    const composePath = join(dir, STATE_DIR, "docker-compose.yml");
+    if (!(await deps.portFree(port)) && !(await ownStackRuns(composePath, deps))) {
+        return failure("PORT_BUSY", String(port));
+    }
     const range = await readPlatformRange(dir, deps);
     if (range === null) return failure("USAGE", "manifest.json is missing or invalid.");
     if (!satisfiesPlatformRange(range, PLATFORM_VERSION)) {
@@ -77,10 +88,11 @@ export async function runDev(options: { dir: string; port: number }, deps: DevDe
     if (aiMock?.ok === false) return failure("USAGE", aiMock.detail);
     if (aiMock) deps.log("AI answers come from .collabase/ai-mock.json; no input leaves this machine.");
 
-    const envPath = join(dir, STATE_DIR, "dev.env");
-    const composePath = join(dir, STATE_DIR, "docker-compose.yml");
     await deps.writeText(envPath, buildEnvFile(await deps.readText(envPath), licenseKey, deps.secret));
-    await deps.writeText(composePath, renderCompose({ port, image: DEV_IMAGE, licensePath: envPath }));
+    await deps.writeText(
+        composePath,
+        renderCompose({ port, image: DEV_IMAGE, licensePath: envPath, projectName: composeProjectName(dir) }),
+    );
     const up = await deps.run("docker", [
         "compose",
         "-f",

@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import type { Finding } from "./finding";
 
-export type LicenceEntry = { name: string; version: string; licence: string };
+export type LicenceEntry = { name: string; version: string; license: string };
 
 /** The allowlist of `code-quality.md` for shipped dependencies; the host refuses anything else. */
 export const ALLOWED_LICENCES = [
@@ -45,8 +45,8 @@ async function readEntry(root: string): Promise<LicenceEntry | null> {
     const parsed = packageJsonSchema.safeParse(text === null ? null : JSON.parse(text));
     if (!parsed.success) return null;
     const { license } = parsed.data;
-    const licence = typeof license === "string" ? license : (license?.type ?? "UNKNOWN");
-    return { name: parsed.data.name, version: parsed.data.version, licence };
+    const resolved = typeof license === "string" ? license : (license?.type ?? "UNKNOWN");
+    return { name: parsed.data.name, version: parsed.data.version, license: resolved };
 }
 
 /** Lists the third-party packages a bundle contains, from the input files esbuild reports. */
@@ -60,9 +60,9 @@ export async function collectLicences(dir: string, inputs: readonly string[]): P
 
 export function licenceWarnings(entries: readonly LicenceEntry[]): Finding[] {
     return entries
-        .filter((entry) => !(ALLOWED_LICENCES as readonly string[]).includes(entry.licence))
+        .filter((entry) => !(ALLOWED_LICENCES as readonly string[]).includes(entry.license))
         .map((entry) => ({
             file: "licenses.json",
-            message: `${entry.name}@${entry.version} has the licence ${entry.licence}, which the upload may refuse.`,
+            message: `${entry.name}@${entry.version} has the licence ${entry.license}, which the upload may refuse.`,
         }));
 }
