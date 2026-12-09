@@ -1,5 +1,17 @@
 # @getcollabase/app-sdk
 
+## 0.2.0
+
+### Minor Changes
+
+- fbf59cf: Add the entry `@getcollabase/app-sdk/testing` with `hostContextForTests` and `idOf`, so the server functions of an app can be tested without the host.
+
+### Patch Changes
+
+- fbf59cf: Use icon names the instance resolves in the capability tour example. Lowercase names such as `task` showed the link icon.
+- Updated dependencies [2b37cb8]
+    - @getcollabase/app-contract@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

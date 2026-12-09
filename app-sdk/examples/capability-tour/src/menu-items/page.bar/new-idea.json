@@ -1,6 +1,6 @@
 {
     "titleKey": "menu.newIdea",
-    "icon": "add",
+    "icon": "Plus",
     "requires": "edit",
     "target": { "kind": "function", "key": "ideaFromPage" }
 }

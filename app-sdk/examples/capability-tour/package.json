@@ -29,12 +29,12 @@
         "pages": {
             "home": {
                 "title": "pages.home",
-                "icon": "home",
+                "icon": "Home",
                 "weight": 10
             },
             "ideas": {
                 "title": "pages.ideas",
-                "icon": "task",
+                "icon": "ListChecks",
                 "weight": 20
             }
         }

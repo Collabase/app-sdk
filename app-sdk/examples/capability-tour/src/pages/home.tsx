@@ -20,7 +20,7 @@ function Home() {
 
     return (
         <Stack gap="md">
-            <PageHeader title="Capability tour" subtitle="One app that uses every capability" icon="home" />
+            <PageHeader title="Capability tour" subtitle="One app that uses every capability" icon="Home" />
             <Grid columns={3} gap="md">
                 <Stat label="Open ideas" value={counts.open} />
                 <Stat label="Done ideas" value={counts.done} tone="success" />

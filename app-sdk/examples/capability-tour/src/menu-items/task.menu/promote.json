@@ -1,6 +1,6 @@
 {
     "titleKey": "menu.promote",
-    "icon": "task",
+    "icon": "ListChecks",
     "requires": "edit",
     "target": { "kind": "function", "key": "promoteToIdea" }
 }

@@ -1,1 +1,1 @@
-{ "titleKey": "menu.openIdeas", "icon": "task", "target": { "kind": "page", "key": "ideas" } }
+{ "titleKey": "menu.openIdeas", "icon": "ListChecks", "target": { "kind": "page", "key": "ideas" } }

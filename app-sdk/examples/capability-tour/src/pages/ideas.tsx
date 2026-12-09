@@ -16,7 +16,7 @@ function Ideas() {
 
     return (
         <Stack gap="md">
-            <PageHeader title="Ideas" subtitle="Collect, vote and summarize" icon="task" />
+            <PageHeader title="Ideas" subtitle="Collect, vote and summarize" icon="ListChecks" />
             <Card>
                 <Stack gap="md">
                     <AddIdea />
