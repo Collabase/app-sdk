@@ -63,6 +63,5 @@ export const heroStat = z.strictObject({
 export const breadcrumbItem = z.strictObject({ label: z.string().min(1).max(100), href: internalPath.optional() });
 export const accordionItem = z.strictObject({ id: itemId, title: z.string().min(1).max(200) });
 
-
 /** The most JSON bytes the value of an event may carry back to the app. */
 export const REMOTE_EVENT_DETAIL_MAX_BYTES = 4096;

@@ -1,5 +1,11 @@
 # @getcollabase/app-contract
 
+## 0.1.2
+
+### Patch Changes
+
+- 2b37cb8: Start the worker of an app window from its source instead of from an address. The `init-port` message now carries `workerSource`, and the host bootstrap runs it as a classic blob worker, because a frame without an origin cannot start a worker from an http address. Before this, every uploaded app stayed on its skeleton and showed that it could not be started.
+
 ## 0.1.1
 
 ### Patch Changes

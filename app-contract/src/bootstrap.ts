@@ -7,15 +7,16 @@ function bootstrap(): void {
             data === null ||
             !("type" in data) ||
             data.type !== "init-port" ||
-            !("workerUrl" in data) ||
-            typeof data.workerUrl !== "string" ||
-            !data.workerUrl.startsWith("/api/apps/")
+            !("workerSource" in data) ||
+            typeof data.workerSource !== "string"
         )
             return;
         const port = event.ports[0];
         if (!port) return;
         self.removeEventListener("message", onMessage);
-        const worker = new Worker(data.workerUrl, { type: "module" });
+        // An opaque origin cannot start a worker from an http address, so the host hands over the source text. A module worker from a blob is refused there too, so it runs as a classic script; the UI bundle has no top-level import or export.
+        const url = URL.createObjectURL(new Blob([data.workerSource], { type: "text/javascript" }));
+        const worker = new Worker(url);
         worker.postMessage({ type: "port" }, [port]);
     };
     self.addEventListener("message", onMessage);

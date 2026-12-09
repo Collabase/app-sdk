@@ -7,12 +7,12 @@ import { signalTopicSchema, watchTopicSchema, watchTopicsSchema } from "./watch"
 export const BRIDGE_ERROR_CODES = [...APP_INVOKE_ERROR_CODES, "INVALID_REQUEST", "DENIED"] as const;
 export type BridgeErrorCode = (typeof BRIDGE_ERROR_CODES)[number];
 
-export const WORKER_URL_PREFIX = "/api/apps/";
 const PATH_MAX_LENGTH = 2048;
+export const WORKER_SOURCE_MAX_LENGTH = 8_000_000;
 
 export const initPortMessageSchema = z.strictObject({
     type: z.literal("init-port"),
-    workerUrl: z.string().max(PATH_MAX_LENGTH).startsWith(WORKER_URL_PREFIX),
+    workerSource: z.string().min(1).max(WORKER_SOURCE_MAX_LENGTH),
 });
 
 const requestIdSchema = z.string().min(1).max(64);

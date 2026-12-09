@@ -1,6 +1,6 @@
 {
     "name": "@getcollabase/app-contract",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "The contract between Collabase and its apps: manifest, scopes and settings schema.",
     "license": "Apache-2.0",
     "repository": {
