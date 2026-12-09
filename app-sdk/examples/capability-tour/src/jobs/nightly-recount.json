@@ -1,0 +1,1 @@
+{ "fn": "recount", "schedule": "30 3 * * *", "concurrency": 1 }

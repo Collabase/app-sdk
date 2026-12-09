@@ -1,0 +1,15 @@
+[
+    {
+        "name": "ideas",
+        "searchable": { "title": "title", "text": "body" },
+        "fields": [
+            { "name": "title", "type": "text", "indexed": true, "searchable": true },
+            { "name": "body", "type": "text", "searchable": true },
+            { "name": "status", "type": "text", "indexed": true },
+            { "name": "votes", "type": "number", "indexed": true },
+            { "name": "ownerId", "type": "text" },
+            { "name": "entityId", "type": "text", "indexed": true },
+            { "name": "deliveryId", "type": "text", "indexed": true }
+        ]
+    }
+]

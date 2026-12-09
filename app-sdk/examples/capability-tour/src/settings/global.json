@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "properties": {
+        "voteThreshold": {
+            "type": "number",
+            "title": "settings.voteThreshold",
+            "description": "settings.voteThresholdHint",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 3
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "app": {
+        "name": "Giro delle funzioni",
+        "summary": "Un'app di esempio che usa ogni funzione della piattaforma."
+    },
+    "pages": {
+        "home": "Panoramica",
+        "ideas": "Idee",
+        "task-ideas": "Idee sugli elementi di lavoro",
+        "ideas-report": "Rapporto sulle idee"
+    },
+    "panels": {
+        "pageIdeas": "Idee",
+        "projectIdeas": "Idee",
+        "taskIdeas": "Idee"
+    },
+    "menu": {
+        "promote": "Trasforma in idea",
+        "openIdeas": "Apri le idee",
+        "newIdea": "Idea da questa pagina"
+    },
+    "gadgets": {
+        "ideaStats": "Numero di idee",
+        "ideaStatsHint": "Quante idee hanno uno stato.",
+        "status": "Stato"
+    },
+    "settings": {
+        "voteThreshold": "Voti che rendono popolare un'idea",
+        "voteThresholdHint": "A questo numero l'app segnala l'idea alle automazioni.",
+        "tellOwner": "Informa il proprietario di un'idea popolare"
+    },
+    "triggers": {
+        "ideaPopular": "Un'idea è diventata popolare",
+        "ideaPopularHint": "Scatta una volta quando un'idea raggiunge la soglia di voti.",
+        "ideaId": "Idea",
+        "title": "Titolo",
+        "votes": "Voti"
+    },
+    "actions": {
+        "createIdea": "Crea un'idea",
+        "title": "Titolo",
+        "ideaId": "Idea"
+    },
+    "queries": {
+        "ideasWithVotes": "Elementi di lavoro con idee di almeno N voti"
+    },
+    "reports": {
+        "ideas": "Idee",
+        "ideasText": "Le idee dell'app con i loro voti."
+    },
+    "exports": {
+        "ideasCsv": "Righe come CSV (giro)"
+    }
+}

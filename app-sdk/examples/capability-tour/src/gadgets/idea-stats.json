@@ -1,0 +1,11 @@
+{
+    "title": "gadgets.ideaStats",
+    "description": "gadgets.ideaStatsHint",
+    "size": "small",
+    "config": {
+        "type": "object",
+        "properties": {
+            "status": { "type": "string", "title": "gadgets.status", "enum": ["open", "done"], "default": "open" }
+        }
+    }
+}

@@ -1,0 +1,4 @@
+{
+    "type": "collabase.task.created",
+    "filter": { "taskTypes": ["Bug"] }
+}

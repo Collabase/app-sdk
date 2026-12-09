@@ -1,0 +1,6 @@
+{
+    "type": "object",
+    "properties": {
+        "tellOwner": { "type": "boolean", "title": "settings.tellOwner", "default": true }
+    }
+}

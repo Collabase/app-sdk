@@ -1,0 +1,54 @@
+{
+    "app": {
+        "name": "Capability tour",
+        "summary": "A sample app that uses every capability of the platform."
+    },
+    "pages": {
+        "home": "Overview",
+        "ideas": "Ideas",
+        "task-ideas": "Ideas on work items",
+        "ideas-report": "Ideas report"
+    },
+    "panels": {
+        "pageIdeas": "Ideas",
+        "projectIdeas": "Ideas",
+        "taskIdeas": "Ideas"
+    },
+    "menu": {
+        "promote": "Turn into idea",
+        "openIdeas": "Open ideas",
+        "newIdea": "Idea from this page"
+    },
+    "gadgets": {
+        "ideaStats": "Idea count",
+        "ideaStatsHint": "How many ideas have a status.",
+        "status": "Status"
+    },
+    "settings": {
+        "voteThreshold": "Votes that make an idea popular",
+        "voteThresholdHint": "At this number the app reports the idea to automations.",
+        "tellOwner": "Tell the owner of a popular idea"
+    },
+    "triggers": {
+        "ideaPopular": "An idea became popular",
+        "ideaPopularHint": "Fires once when an idea reaches the vote threshold.",
+        "ideaId": "Idea",
+        "title": "Title",
+        "votes": "Votes"
+    },
+    "actions": {
+        "createIdea": "Create an idea",
+        "title": "Title",
+        "ideaId": "Idea"
+    },
+    "queries": {
+        "ideasWithVotes": "Work items with ideas of at least N votes"
+    },
+    "reports": {
+        "ideas": "Ideas",
+        "ideasText": "The ideas of the app with their votes."
+    },
+    "exports": {
+        "ideasCsv": "Rows as CSV (tour)"
+    }
+}

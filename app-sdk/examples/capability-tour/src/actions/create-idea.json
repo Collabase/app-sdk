@@ -1,0 +1,13 @@
+{
+    "title": "actions.createIdea",
+    "input": {
+        "type": "object",
+        "properties": { "title": { "type": "string", "title": "actions.title" } },
+        "required": ["title"]
+    },
+    "output": {
+        "type": "object",
+        "properties": { "ideaId": { "type": "string", "title": "actions.ideaId" } },
+        "required": ["ideaId"]
+    }
+}

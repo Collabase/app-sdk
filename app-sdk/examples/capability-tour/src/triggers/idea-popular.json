@@ -1,0 +1,13 @@
+{
+    "title": "triggers.ideaPopular",
+    "description": "triggers.ideaPopularHint",
+    "output": {
+        "type": "object",
+        "properties": {
+            "ideaId": { "type": "string", "title": "triggers.ideaId" },
+            "title": { "type": "string", "title": "triggers.title" },
+            "votes": { "type": "number", "title": "triggers.votes" }
+        },
+        "required": ["ideaId", "votes"]
+    }
+}

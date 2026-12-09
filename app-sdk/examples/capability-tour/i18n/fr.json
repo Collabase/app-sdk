@@ -1,0 +1,54 @@
+{
+    "app": {
+        "name": "Visite des fonctions",
+        "summary": "Une application d'exemple qui utilise chaque fonction de la plateforme."
+    },
+    "pages": {
+        "home": "Aperçu",
+        "ideas": "Idées",
+        "task-ideas": "Idées sur les éléments de travail",
+        "ideas-report": "Rapport d'idées"
+    },
+    "panels": {
+        "pageIdeas": "Idées",
+        "projectIdeas": "Idées",
+        "taskIdeas": "Idées"
+    },
+    "menu": {
+        "promote": "Transformer en idée",
+        "openIdeas": "Ouvrir les idées",
+        "newIdea": "Idée depuis cette page"
+    },
+    "gadgets": {
+        "ideaStats": "Nombre d'idées",
+        "ideaStatsHint": "Combien d'idées ont un statut.",
+        "status": "Statut"
+    },
+    "settings": {
+        "voteThreshold": "Votes qui rendent une idée populaire",
+        "voteThresholdHint": "À ce nombre, l'application signale l'idée aux automatisations.",
+        "tellOwner": "Informer le propriétaire d'une idée populaire"
+    },
+    "triggers": {
+        "ideaPopular": "Une idée est devenue populaire",
+        "ideaPopularHint": "Se déclenche une fois quand une idée atteint le seuil de votes.",
+        "ideaId": "Idée",
+        "title": "Titre",
+        "votes": "Votes"
+    },
+    "actions": {
+        "createIdea": "Créer une idée",
+        "title": "Titre",
+        "ideaId": "Idée"
+    },
+    "queries": {
+        "ideasWithVotes": "Éléments de travail avec des idées d'au moins N votes"
+    },
+    "reports": {
+        "ideas": "Idées",
+        "ideasText": "Les idées de l'application avec leurs votes."
+    },
+    "exports": {
+        "ideasCsv": "Lignes en CSV (visite)"
+    }
+}

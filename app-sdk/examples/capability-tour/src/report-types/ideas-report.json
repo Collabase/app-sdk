@@ -1,0 +1,6 @@
+{
+    "titleKey": "reports.ideas",
+    "descriptionKey": "reports.ideasText",
+    "icon": "chart",
+    "view": "ideas-report"
+}

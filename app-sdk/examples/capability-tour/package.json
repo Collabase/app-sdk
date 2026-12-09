@@ -1,0 +1,58 @@
+{
+    "name": "capability-tour",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "collabase": {
+        "id": "example.capability-tour",
+        "vendor": {
+            "name": "Example"
+        },
+        "permissions": {
+            "reads": [
+                "tasks",
+                "docs",
+                "projects",
+                "search"
+            ],
+            "writes": [
+                "tasks"
+            ],
+            "sendsToAi": true,
+            "capabilities": [
+                "notify",
+                "audit",
+                "ai",
+                "search"
+            ]
+        },
+        "pages": {
+            "home": {
+                "title": "pages.home",
+                "icon": "home",
+                "weight": 10
+            },
+            "ideas": {
+                "title": "pages.ideas",
+                "icon": "task",
+                "weight": 20
+            }
+        }
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "build": "collabase build",
+        "package": "collabase package"
+    },
+    "dependencies": {
+        "@getcollabase/app-sdk": "^0.1.0",
+        "@getcollabase/collakit": "^0.1.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "devDependencies": {
+        "@getcollabase/app-cli": "^0.1.0",
+        "@types/react": "^19.0.0",
+        "typescript": "^5.9.0"
+    }
+}

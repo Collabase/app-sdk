@@ -1,0 +1,6 @@
+{
+    "titleKey": "menu.promote",
+    "icon": "task",
+    "requires": "edit",
+    "target": { "kind": "function", "key": "promoteToIdea" }
+}

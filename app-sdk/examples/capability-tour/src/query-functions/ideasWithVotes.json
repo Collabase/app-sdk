@@ -1,0 +1,6 @@
+{
+    "titleKey": "queries.ideasWithVotes",
+    "entity": "TASK",
+    "args": [{ "name": "minVotes", "type": "number" }],
+    "fn": "ideasWithVotes"
+}

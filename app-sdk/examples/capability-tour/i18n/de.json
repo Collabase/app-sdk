@@ -1,0 +1,54 @@
+{
+    "app": {
+        "name": "Funktionsrundgang",
+        "summary": "Eine Beispiel-App, die jede Funktion der Plattform nutzt."
+    },
+    "pages": {
+        "home": "Übersicht",
+        "ideas": "Ideen",
+        "task-ideas": "Ideen an Arbeitselementen",
+        "ideas-report": "Ideenbericht"
+    },
+    "panels": {
+        "pageIdeas": "Ideen",
+        "projectIdeas": "Ideen",
+        "taskIdeas": "Ideen"
+    },
+    "menu": {
+        "promote": "In Idee umwandeln",
+        "openIdeas": "Ideen öffnen",
+        "newIdea": "Idee von dieser Seite"
+    },
+    "gadgets": {
+        "ideaStats": "Ideenzahl",
+        "ideaStatsHint": "Wie viele Ideen einen Status haben.",
+        "status": "Status"
+    },
+    "settings": {
+        "voteThreshold": "Stimmen, ab denen eine Idee beliebt ist",
+        "voteThresholdHint": "Bei dieser Zahl meldet die App die Idee an Automationen.",
+        "tellOwner": "Besitzerin oder Besitzer einer beliebten Idee informieren"
+    },
+    "triggers": {
+        "ideaPopular": "Eine Idee wurde beliebt",
+        "ideaPopularHint": "Löst einmal aus, wenn eine Idee die Stimmenschwelle erreicht.",
+        "ideaId": "Idee",
+        "title": "Titel",
+        "votes": "Stimmen"
+    },
+    "actions": {
+        "createIdea": "Idee anlegen",
+        "title": "Titel",
+        "ideaId": "Idee"
+    },
+    "queries": {
+        "ideasWithVotes": "Arbeitselemente mit Ideen ab N Stimmen"
+    },
+    "reports": {
+        "ideas": "Ideen",
+        "ideasText": "Die Ideen der App mit ihren Stimmen."
+    },
+    "exports": {
+        "ideasCsv": "Zeilen als CSV (Rundgang)"
+    }
+}
