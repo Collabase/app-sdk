@@ -1,0 +1,25 @@
+name: Close pull requests
+run-name: Close pull request ${{ github.event.pull_request.number }}
+
+# This repository is a read-only mirror: it is written only by the release of the packages.
+on:
+    pull_request_target:
+        types: [opened, reopened]
+
+permissions:
+    pull-requests: write
+
+jobs:
+    close:
+        name: Close the pull request
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - name: Close with a note
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  NUMBER: ${{ github.event.pull_request.number }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  gh pr close "$NUMBER" --repo "$REPOSITORY" \
+                    --comment "This repository is a mirror and does not take pull requests. Please open an issue instead."
