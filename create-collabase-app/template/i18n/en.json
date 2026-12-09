@@ -1,0 +1,10 @@
+{
+    "app": { "name": "{{name}}", "summary": "A Collabase app." },
+    "pages": { "home": "Home", "notes-report": "Notes report" },
+    "panels": { "notes": "Notes", "object": "Registry object" },
+    "menu": { "countNotes": "Count notes" },
+    "settings": { "greeting": "Greeting" },
+    "queries": { "pagesWithNotes": "Pages with a note containing the text" },
+    "reports": { "notes": "Notes", "notesText": "The notes of the app on a project report." },
+    "exports": { "notesCsv": "Rows as CSV" }
+}

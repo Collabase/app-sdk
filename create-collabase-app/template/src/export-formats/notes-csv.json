@@ -1,0 +1,7 @@
+{
+    "titleKey": "exports.notesCsv",
+    "extension": "csv",
+    "mimeType": "text/csv",
+    "sources": ["filterResults"],
+    "fn": "notesCsv"
+}

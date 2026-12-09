@@ -1,0 +1,6 @@
+{
+    "titleKey": "queries.pagesWithNotes",
+    "entity": "PAGE",
+    "args": [{ "name": "text", "type": "text" }],
+    "fn": "pagesWithNotes"
+}

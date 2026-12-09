@@ -1,0 +1,6 @@
+{
+    "type": "object",
+    "properties": {
+        "greeting": { "type": "string", "title": "settings.greeting", "default": "Hello" }
+    }
+}

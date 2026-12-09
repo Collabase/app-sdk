@@ -1,0 +1,38 @@
+{
+    "name": "create-collabase-app",
+    "version": "0.1.1",
+    "description": "Creates a Collabase app project: npm create collabase-app <name>.",
+    "license": "Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/collabase/app-sdk.git",
+        "directory": "create-collabase-app"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "collabase": {
+        "platform": "^1.0.0"
+    },
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "bin": {
+        "create-collabase-app": "./dist/index.js"
+    },
+    "files": [
+        "dist",
+        "template"
+    ],
+    "scripts": {
+        "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --outfile=dist/index.js --banner:js=\"#!/usr/bin/env node\"",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "@getcollabase/app-contract": "0.1.1"
+    },
+    "devDependencies": {
+        "@getcollabase/app-cli": "0.1.1"
+    }
+}

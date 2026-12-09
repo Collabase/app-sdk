@@ -1,0 +1,10 @@
+{
+    "app": { "name": "{{name}}", "summary": "Un'app Collabase." },
+    "pages": { "home": "Home", "notes-report": "Rapporto sulle note" },
+    "panels": { "notes": "Note", "object": "Oggetto del registro" },
+    "menu": { "countNotes": "Conta le note" },
+    "settings": { "greeting": "Saluto" },
+    "queries": { "pagesWithNotes": "Pagine con una nota che contiene il testo" },
+    "reports": { "notes": "Note", "notesText": "Le note dell'app in un rapporto di progetto." },
+    "exports": { "notesCsv": "Righe come CSV" }
+}

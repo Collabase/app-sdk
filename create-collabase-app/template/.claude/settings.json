@@ -1,0 +1,13 @@
+{
+    "extraKnownMarketplaces": {
+        "collabase": {
+            "source": {
+                "source": "github",
+                "repo": "Collabase/agentKit"
+            }
+        }
+    },
+    "enabledPlugins": {
+        "collabase-apps@collabase": true
+    }
+}

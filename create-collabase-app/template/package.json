@@ -1,0 +1,39 @@
+{
+    "name": "{{name}}",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "collabase": {
+        "id": "example.{{name}}",
+        "vendor": {
+            "name": "Example"
+        },
+        "permissions": {
+            "reads": [],
+            "writes": []
+        },
+        "pages": {
+            "home": {
+                "title": "pages.home",
+                "icon": "home"
+            }
+        }
+    },
+    "scripts": {
+        "dev": "collabase dev",
+        "typecheck": "tsc --noEmit",
+        "build": "collabase build",
+        "package": "collabase package",
+        "logs": "collabase logs"
+    },
+    "dependencies": {
+        "@getcollabase/app-sdk": "^0.1.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "devDependencies": {
+        "@getcollabase/app-cli": "^0.1.0",
+        "@types/react": "^19.0.0",
+        "typescript": "^5.9.0"
+    }
+}

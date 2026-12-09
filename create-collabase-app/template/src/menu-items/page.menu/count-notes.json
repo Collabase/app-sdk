@@ -1,0 +1,5 @@
+{
+    "titleKey": "menu.countNotes",
+    "icon": "page",
+    "target": { "kind": "function", "key": "countNotes" }
+}

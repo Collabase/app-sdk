@@ -1,0 +1,9 @@
+[
+    {
+        "name": "notes",
+        "fields": [
+            { "name": "text", "type": "text" },
+            { "name": "createdOn", "type": "date", "indexed": true }
+        ]
+    }
+]
