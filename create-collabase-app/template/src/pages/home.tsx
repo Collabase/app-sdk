@@ -1,4 +1,5 @@
 import { Button, Card, Heading, Stack, Text, definePage, invoke } from "@getcollabase/app-sdk";
+import { Table } from "@getcollabase/collakit";
 import { useState } from "react";
 
 function Home() {
@@ -20,9 +21,13 @@ function Home() {
                 <Button onPress={() => void sayHello()}>Say hello</Button>
                 <Button onPress={() => void addNote()}>Add a note</Button>
                 <Button onPress={() => void loadNotes()}>Show notes</Button>
-                {notes.map((note, index) => (
-                    <Text key={index}>{note}</Text>
-                ))}
+                {notes.length > 0 ? (
+                    <Table
+                        label="Notes"
+                        columns={[{ id: "text", label: "Note" }]}
+                        rows={notes.map((note) => ({ text: note }))}
+                    />
+                ) : null}
             </Stack>
         </Card>
     );

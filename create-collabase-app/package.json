@@ -1,6 +1,6 @@
 {
     "name": "create-collabase-app",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Creates a Collabase app project: npm create collabase-app <name>.",
     "license": "Apache-2.0",
     "repository": {
@@ -30,9 +30,9 @@
         "prepack": "npm run build"
     },
     "dependencies": {
-        "@getcollabase/app-contract": "0.1.1"
+        "@getcollabase/app-contract": "0.1.2"
     },
     "devDependencies": {
-        "@getcollabase/app-cli": "0.1.1"
+        "@getcollabase/app-cli": "0.1.2"
     }
 }

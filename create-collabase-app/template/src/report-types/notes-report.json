@@ -1,6 +1,6 @@
 {
     "titleKey": "reports.notes",
     "descriptionKey": "reports.notesText",
-    "icon": "chart",
+    "icon": "BarChart3",
     "view": "notes-report"
 }

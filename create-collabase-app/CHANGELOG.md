@@ -1,5 +1,13 @@
 # create-collabase-app
 
+## 0.1.2
+
+### Patch Changes
+
+- fbf59cf: Use icon names the instance resolves (`Home`, `FileText`, `BarChart3`) in the template, add `@getcollabase/collakit` with a table on the home page, and ship a vitest example for the server functions with a `test` script.
+- Updated dependencies [2b37cb8]
+    - @getcollabase/app-contract@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

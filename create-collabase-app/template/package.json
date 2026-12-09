@@ -15,25 +15,28 @@
         "pages": {
             "home": {
                 "title": "pages.home",
-                "icon": "home"
+                "icon": "Home"
             }
         }
     },
     "scripts": {
         "dev": "collabase dev",
         "typecheck": "tsc --noEmit",
+        "test": "vitest run",
         "build": "collabase build",
         "package": "collabase package",
         "logs": "collabase logs"
     },
     "dependencies": {
         "@getcollabase/app-sdk": "^0.1.0",
+        "@getcollabase/collakit": "^0.1.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0"
     },
     "devDependencies": {
         "@getcollabase/app-cli": "^0.1.0",
         "@types/react": "^19.0.0",
-        "typescript": "^5.9.0"
+        "typescript": "^5.9.0",
+        "vitest": "^4.0.0"
     }
 }
